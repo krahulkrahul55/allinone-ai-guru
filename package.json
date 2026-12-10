@@ -1,20 +1,38 @@
 {
-  "name": "relief-swarm",
+  "name": "relief-swarm-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "RELIEF SWARM - Autonomous Emergency Response & Supply Chain Logistics Swarm",
+  "type": "module",
   "scripts": {
-    "install:all": "npm --prefix backend install && npm --prefix frontend install",
-    "dev:backend": "npm --prefix backend run dev",
-    "dev:frontend": "npm --prefix frontend run dev",
-    "dev": "node scripts/dev.mjs",
-    "migrate": "npm --prefix backend run migrate",
-    "seed": "npm --prefix backend run seed",
-    "build": "npm --prefix backend run build && npm --prefix frontend run build && node scripts/bundle-single-html.mjs",
-    "bundle:html": "npm --prefix frontend run build && node scripts/bundle-single-html.mjs",
-    "test": "npm --prefix backend test && npm --prefix frontend test",
-    "test:backend": "npm --prefix backend test",
-    "test:frontend": "npm --prefix frontend test",
-    "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck"
+    "dev": "node ./node_modules/tsx/dist/cli.mjs watch src/index.ts",
+    "build": "node ./node_modules/typescript/bin/tsc && node -e \"const fs=require('fs'),p=require('path');fs.mkdirSync('dist/db/migrations',{recursive:true});for(const f of fs.readdirSync('src/db/migrations'))if(f.endsWith('.sql'))fs.copyFileSync(p.join('src/db/migrations',f),p.join('dist/db/migrations',f));\"",
+    "start": "node dist/index.js",
+    "migrate": "node ./node_modules/tsx/dist/cli.mjs src/db/migrations/runner.ts",
+    "seed": "node ./node_modules/tsx/dist/cli.mjs src/db/seed.ts",
+    "typecheck": "node ./node_modules/typescript/bin/tsc --noEmit",
+    "test": "node ./node_modules/vitest/vitest.mjs run"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "nodemailer": "^6.9.16",
+    "pg": "^8.13.3",
+    "ws": "^8.18.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.5",
+    "@types/nodemailer": "^6.4.17",
+    "@types/pg": "^8.11.11",
+    "@types/supertest": "^6.0.2",
+    "@types/ws": "^8.5.14",
+    "supertest": "^7.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
   }
 }
